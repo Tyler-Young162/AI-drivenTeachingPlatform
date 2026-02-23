@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 驱动的低空经济课程门户</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-Cr7zH3EJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BFpaFrhd.css">
+</head>
+
+<body>
+  <!-- 动态背景 -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- 导航栏 -->
+  <header class="glass-nav" id="main-nav" style="display:none;">
+    <div class="nav-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="brand-icon">
+        <path d="m22 2-7 20-4-9-9-4Z" />
+        <path d="M22 2 11 13" />
+      </svg>
+      <span>Low-Altitude AI Edu</span>
+    </div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#" class="active" data-route="dashboard" id="nav-dashboard">我的面板</a>
+      <a href="#" data-route="home" id="nav-home">课程大厅</a>
+      <a href="#" id="nav-logout" style="color: #ef4444;">退出登录</a>
+    </nav>
+  </header>
+
+  <!-- 登录视图 (独立于主要APP视图) -->
+  <div id="login-container"
+    style="width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+    <div
+      style="background: rgba(15, 23, 42, 0.8); padding: 40px; border-radius: 16px; border: 1px solid var(--glass-border); backdrop-filter: blur(16px); text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.6); max-width: 500px;">
+      <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--accent-blue)" stroke-width="1.5" fill="none"
+        style="margin-bottom: 20px;">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+      <h1 style="color: white; margin-bottom: 8px; font-size: 24px; font-weight: 700;">低空经济 AI 项目教研系统</h1>
+      <p style="color: var(--text-muted); margin-bottom: 40px; font-size: 14px;">Project-Based Learning Platform</p>
+      <div style="display: flex; gap: 20px;">
+        <button id="btn-login-student"
+          style="flex: 1; padding: 16px 20px; font-size: 15px; font-weight: 600; background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.4); border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+          onmouseover="this.style.background='rgba(59,130,246,0.4)'"
+          onmouseout="this.style.background='rgba(59,130,246,0.2)'">我是 学生 (Student)</button>
+        <button id="btn-login-teacher"
+          style="flex: 1; padding: 16px 20px; font-size: 15px; font-weight: 600; background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4); border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+          onmouseover="this.style.background='rgba(16,185,129,0.4)'"
+          onmouseout="this.style.background='rgba(16,185,129,0.2)'">我是 教师 (Instructor)</button>
+      </div>
+      <p style="margin-top: 30px; font-size: 12px; color: rgba(255,255,255,0.3);">* 当前为本地体验沙盒版，身份数据储存于浏览器 LocalStorage
+        中。</p>
+    </div>
+  </div>
+
+  <!-- 主容器，通过 JS 动态渲染视图 -->
+  <main id="app-container" class="container" style="display:none; padding-top:100px;">
+    <!-- 视图模版将在 main.ts 中动态挂载 -->
+  </main>
+
+</body>
+
+</html>
