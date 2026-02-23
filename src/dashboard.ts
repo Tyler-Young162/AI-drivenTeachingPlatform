@@ -1,6 +1,6 @@
 import { store } from './store';
 
-export function renderStudentDashboard() {
+export function renderUserDashboard() {
     const user = store.getCurrentUser();
     const history = store.getSubmissions(user?.id);
 
@@ -14,9 +14,9 @@ export function renderStudentDashboard() {
 
     const historyCards = history.map(h => {
         let statusTag = '';
-        if (h.status === 'pending') statusTag = '<span style="background:rgba(245, 158, 11, 0.2); color:#f59e0b; padding:2px 8px; border-radius:12px; font-size:12px;">审批中</span>';
-        if (h.status === 'approved') statusTag = `<span style="background:rgba(16, 185, 129, 0.2); color:#10b981; padding:2px 8px; border-radius:12px; font-size:12px;">已通过 · ${h.score}分</span>`;
-        if (h.status === 'rejected') statusTag = '<span style="background:rgba(239, 68, 68, 0.2); color:#ef4444; padding:2px 8px; border-radius:12px; font-size:12px;">已打回</span>';
+        if (h.status === 'pending') statusTag = '<span style="background:rgba(245, 158, 11, 0.2); color:#f59e0b; padding:2px 8px; border-radius:12px; font-size:12px;">审核中</span>';
+        if (h.status === 'approved') statusTag = `<span style="background:rgba(16, 185, 129, 0.2); color:#10b981; padding:2px 8px; border-radius:12px; font-size:12px;">已收录 · ${h.score}分</span>`;
+        if (h.status === 'rejected') statusTag = '<span style="background:rgba(239, 68, 68, 0.2); color:#ef4444; padding:2px 8px; border-radius:12px; font-size:12px;">未收录</span>';
 
         return `
         <div style="background:rgba(255,255,255,0.02); border:1px solid var(--glass-border); padding:16px; border-radius:8px; margin-bottom:12px;">
@@ -25,7 +25,7 @@ export function renderStudentDashboard() {
                 ${statusTag}
             </div>
             <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">提交于: ${new Date(h.timestamp).toLocaleString()}</p>
-            ${h.feedback ? `<div style="background:rgba(0,0,0,0.3); padding:8px; border-radius:4px; font-size:13px; color:#94a3b8; border-left:2px solid #3b82f6;">教师反馈: ${h.feedback}</div>` : ''}
+            ${h.feedback ? `<div style="background:rgba(0,0,0,0.3); padding:8px; border-radius:4px; font-size:13px; color:#94a3b8; border-left:2px solid #3b82f6;">管理员反馈: ${h.feedback}</div>` : ''}
         </div>
         `;
     }).join('') || '<div style="color:var(--text-muted); text-align:center; padding:40px;">暂无提交记录，赶紧去沙盒实操吧！</div>';
@@ -33,20 +33,20 @@ export function renderStudentDashboard() {
     return `
     <div style="max-width: 1000px; margin: 0 auto; color: var(--text-main);">
         <h2 style="font-size:28px; margin-bottom:24px; display:flex; align-items:center; gap:12px;">
-            <span>👋 欢迎回来，${user?.name}</span>
+            <span>👋 欢迎回来，${user?.name} (创作者)</span>
         </h2>
         
         <div style="display:grid; grid-template-columns: 1fr 2fr; gap:24px;">
             <!-- Data Profile -->
             <div style="background:rgba(30, 41, 59, 0.5); border:1px solid var(--glass-border); border-radius:16px; padding:24px;">
-                <h3 style="margin-bottom:20px; color:#cbd5e1;">数据刻画</h3>
+                <h3 style="margin-bottom:20px; color:#cbd5e1;">创作者数据</h3>
                 <div style="display:flex; flex-direction:column; gap:16px;">
                     <div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
                         <span style="color:var(--text-muted);">提交项目总数</span>
                         <span style="font-size:20px; font-weight:bold;">${total}</span>
                     </div>
                     <div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
-                        <span style="color:var(--text-muted);">已通过评估</span>
+                        <span style="color:var(--text-muted);">被收录进库</span>
                         <span style="font-size:20px; font-weight:bold; color:#10b981;">${passed}</span>
                     </div>
                     <div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:8px;">
@@ -59,8 +59,8 @@ export function renderStudentDashboard() {
             <!-- Hub -->
             <div style="background:rgba(30, 41, 59, 0.5); border:1px solid var(--glass-border); border-radius:16px; padding:24px; display:flex; flex-direction:column;">
                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                    <h3 style="color:#cbd5e1;">项目成果提报中心 (Homework Hub)</h3>
-                    <button id="btn-show-upload" style="background:var(--accent-blue); color:white; border:none; padding:8px 16px; border-radius:8px; cursor:pointer;">新建提报</button>
+                    <h3 style="color:#cbd5e1;">沙盒项目分支提报 (Project Forks)</h3>
+                    <button id="btn-show-upload" style="background:var(--accent-blue); color:white; border:none; padding:8px 16px; border-radius:8px; cursor:pointer;">新建分支</button>
                  </div>
                  
                  <div id="upload-form" style="display:none; background:rgba(0,0,0,0.3); padding:20px; border-radius:8px; border:1px solid var(--glass-border); margin-bottom:20px;">
@@ -75,16 +75,16 @@ export function renderStudentDashboard() {
                         </select>
                     </div>
                     <div style="margin-bottom:12px;">
-                        <label style="display:block; margin-bottom:6px; font-size:13px; color:var(--text-muted);">使用的大模型 Prompt 咒语记录</label>
-                        <textarea id="up-prompt" rows="3" placeholder="例如：假定单车制造成本降到3万元..." style="width:100%; padding:10px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:6px; outline:none; resize:vertical;"></textarea>
+                        <label style="display:block; margin-bottom:6px; font-size:13px; color:var(--text-muted);">使用的大模型 Prompt 及改良思路</label>
+                        <textarea id="up-prompt" rows="3" placeholder="例如：改进了碰撞检测循环性能..." style="width:100%; padding:10px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:6px; outline:none; resize:vertical;"></textarea>
                     </div>
                     <div style="margin-bottom:16px;">
-                        <label style="display:block; margin-bottom:6px; font-size:13px; color:var(--text-muted);">分析结论与报告概要</label>
-                        <textarea id="up-report" rows="4" placeholder="大模型给出的测算结果为..." style="width:100%; padding:10px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:6px; outline:none; resize:vertical;"></textarea>
+                        <label style="display:block; margin-bottom:6px; font-size:13px; color:var(--text-muted);">代码/模型链接验证</label>
+                        <textarea id="up-report" rows="4" placeholder="附带上您的 Fork 或可运行结果 URL..." style="width:100%; padding:10px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:6px; outline:none; resize:vertical;"></textarea>
                     </div>
                     <div style="display:flex; justify-content:flex-end; gap:12px;">
                         <button id="btn-cancel-up" style="background:transparent; color:#94a3b8; border:1px solid #475569; padding:8px 20px; border-radius:6px; cursor:pointer;">取消</button>
-                        <button id="btn-submit-up" style="background:#10b981; color:white; border:none; padding:8px 20px; border-radius:6px; cursor:pointer;">提交阅卷</button>
+                        <button id="btn-submit-up" style="background:#10b981; color:white; border:none; padding:8px 20px; border-radius:6px; cursor:pointer;">提交通关</button>
                     </div>
                  </div>
 
@@ -97,7 +97,7 @@ export function renderStudentDashboard() {
     `;
 }
 
-export function renderTeacherDashboard() {
+export function renderAdminDashboard() {
     const subs = store.getSubmissions();
     const configs = store.getAllConfigs();
 
@@ -109,43 +109,43 @@ export function renderTeacherDashboard() {
         if (s.status === 'pending') {
             actHtml = `
             <div style="display:flex; gap:8px; margin-top:12px;" class="review-actions" data-id="${s.id}">
-                <input type="number" class="score-input" placeholder="打分(0-100)" style="width:100px; padding:6px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:4px;">
-                <input type="text" class="feedback-input" placeholder="评语点评..." style="flex:1; padding:6px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:4px;">
-                <button class="btn-pass" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4); padding:6px 12px; border-radius:4px; cursor:pointer;">通过</button>
+                <input type="number" class="score-input" placeholder="打分评级(0-100)" style="width:120px; padding:6px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:4px;">
+                <input type="text" class="feedback-input" placeholder="管理员回信/点评..." style="flex:1; padding:6px; background:#0f111a; border:1px solid var(--glass-border); color:white; border-radius:4px;">
+                <button class="btn-pass" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4); padding:6px 12px; border-radius:4px; cursor:pointer;">收录入库</button>
                 <button class="btn-reject" style="background:rgba(239,68,68,0.2); color:#ef4444; border:1px solid rgba(239,68,68,0.4); padding:6px 12px; border-radius:4px; cursor:pointer;">打回</button>
             </div>
             `;
         } else {
-            actHtml = `<div style="margin-top:12px; font-size:12px; color:var(--text-muted);">状态: ${s.status === 'approved' ? '已通过 (' + s.score + '分)' : '已发回'}. 评语: ${s.feedback}</div>`;
+            actHtml = `<div style="margin-top:12px; font-size:12px; color:var(--text-muted);">状态: ${s.status === 'approved' ? '已收录 (' + s.score + '分)' : '未通过'}. 管理员反馈: ${s.feedback}</div>`;
         }
 
         return `
         <div style="background:rgba(255,255,255,0.02); border:1px solid var(--glass-border); padding:16px; border-radius:8px; margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-                <strong style="color:var(--text-main);">${s.projectTitle} (学员: ${s.studentName})</strong>
+                <strong style="color:var(--text-main);">${s.projectTitle} (创作者: ${s.userName})</strong>
                 <span style="font-size:12px; color:var(--text-muted);">${new Date(s.timestamp).toLocaleString()}</span>
             </div>
             <div style="font-size:13px; color:#cbd5e1; margin-bottom:8px;">
-                <div style="margin-bottom:4px;"><span style="color:var(--text-muted);">Prompt:</span> ${s.promptText}</div>
-                <div><span style="color:var(--text-muted);">结论:</span> ${s.reportContent}</div>
+                <div style="margin-bottom:4px;"><span style="color:var(--text-muted);">改良思路:</span> ${s.promptText}</div>
+                <div><span style="color:var(--text-muted);">链接验证:</span> ${s.reportContent}</div>
             </div>
             ${actHtml}
         </div>
         `;
-    }).join('') || '<div style="color:var(--text-muted); text-align:center;">暂无任何作业提交排队。</div>';
+    }).join('') || '<div style="color:var(--text-muted); text-align:center;">目前没有创作者提交。</div>';
 
     const editorHtml = configs.map(c => `
       <div style="margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:16px;" class="config-item" data-id="${c.id}">
          <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center;">
             <strong style="color:var(--accent-blue);">沙盒: ${c.id}</strong>
             <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
-               对学生可见
+               对社区可见
                <input type="checkbox" class="vis-check" ${c.isVisible ? 'checked' : ''}>
             </label>
          </div>
          <textarea class="prompt-text" rows="3" style="width:100%; padding:10px; background:#0f111a; border:1px solid var(--glass-border); color:var(--text-main); border-radius:6px; resize:vertical;">${c.customPrompt}</textarea>
          <div style="text-align:right; margin-top:8px;">
-            <button class="btn-save-cfg" style="background:#3b82f6; color:white; border:none; padding:4px 12px; border-radius:4px; cursor:pointer; font-size:12px;">保存沙盒动态考题</button>
+            <button class="btn-save-cfg" style="background:#3b82f6; color:white; border:none; padding:4px 12px; border-radius:4px; cursor:pointer; font-size:12px;">保存项目配置</button>
          </div>
       </div>
     `).join('');
@@ -154,14 +154,14 @@ export function renderTeacherDashboard() {
     <div style="max-width: 1200px; margin: 0 auto; color: var(--text-main);">
         <h2 style="font-size:28px; margin-bottom:24px; display:flex; align-items:center; gap:12px;">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>教学大盘管理员后台</span>
+            <span>系统控制台 (Admin)</span>
         </h2>
 
         <div style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;">
             <!-- Review Queue -->
             <div style="background:rgba(30, 41, 59, 0.5); border:1px solid var(--glass-border); border-radius:16px; padding:24px;">
                 <h3 style="margin-bottom:20px; color:#cbd5e1; display:flex; justify-content:space-between;">
-                   <span>全局作业审批流 (Queue)</span>
+                   <span>全局创作者 Pull Request (Queue)</span>
                    <span style="background:#ef4444; color:white; padding:2px 8px; border-radius:12px; font-size:12px;">待处理: ${pending.length}</span>
                 </h3>
                 <div style="max-height:600px; overflow-y:auto; padding-right:10px;">
@@ -171,8 +171,8 @@ export function renderTeacherDashboard() {
 
             <!-- Content Editor -->
             <div style="background:rgba(30, 41, 59, 0.5); border:1px solid var(--glass-border); border-radius:16px; padding:24px; height:fit-content;">
-                <h3 style="margin-bottom:20px; color:#cbd5e1;">课程沙盘动态控制参数配置</h3>
-                <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.5;">勾选沙盒开关使其展示在全局大厅中。修改提示词可在下发实验时动态下达 AI Prompt Challenge。</p>
+                <h3 style="margin-bottom:20px; color:#cbd5e1;">沙盒项目面板控制权</h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px; line-height:1.5;">勾选沙盒开关可一键封禁或下架大厅项目。修改提示词可动态更改用户侧沙盒边栏展现的任务文档。</p>
                 <div style="max-height:500px; overflow-y:auto;">
                     ${editorHtml}
                 </div>
@@ -206,8 +206,8 @@ export function attachDashboardEvents() {
             if (!pt || !rp) { alert('内容不得为空！'); return; }
 
             store.addSubmission({
-                studentId: store.getCurrentUser()!.id,
-                studentName: store.getCurrentUser()!.name,
+                userId: store.getCurrentUser()!.id,
+                userName: store.getCurrentUser()!.name,
                 projectId: upProject.value,
                 projectTitle: title,
                 promptText: pt,

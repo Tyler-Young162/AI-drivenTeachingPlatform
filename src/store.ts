@@ -1,7 +1,7 @@
 // src/store.ts
 // 使用 LocalStorage 模拟后端数据库，提供基础 Auth 与数据存取能力
 
-export type Role = 'student' | 'teacher' | null;
+export type Role = 'user' | 'admin' | null;
 
 export interface User {
     id: string;
@@ -12,8 +12,8 @@ export interface User {
 
 export interface Submission {
     id: string;
-    studentId: string;
-    studentName: string;
+    userId: string;
+    userName: string;
     projectId: string;
     projectTitle: string;
     promptText: string;
@@ -111,7 +111,7 @@ class DataStore {
     // --- Auth API ---
     public login(role: Role, name: string) {
         this.db.currentUser = {
-            id: role === 'teacher' ? 't1' : 's1',
+            id: role === 'admin' ? 'a1' : 'u1',
             role,
             name
         };
@@ -128,9 +128,9 @@ class DataStore {
     }
 
     // --- Submissions API ---
-    public getSubmissions(studentId?: string): Submission[] {
-        if (studentId) {
-            return this.db.submissions.filter(s => s.studentId === studentId);
+    public getSubmissions(userId?: string): Submission[] {
+        if (userId) {
+            return this.db.submissions.filter(s => s.userId === userId);
         }
         return this.db.submissions;
     }
@@ -221,8 +221,8 @@ class DataStore {
                 this.db.stats[pid].reviews.push({
                     id: 'mock_rev_' + pid + i,
                     projectId: pid,
-                    userId: isT ? 'mock_t' : 'mock_s',
-                    userName: isT ? '匿名导师' : '访客学员',
+                    userId: isT ? 'mock_a' : 'mock_u',
+                    userName: isT ? '平台管理员' : '内测创作者',
                     rating: rndMsg.rate,
                     comment: rndMsg.text,
                     timestamp: Date.now() - Math.floor(Math.random() * 1000000000)
@@ -235,19 +235,19 @@ class DataStore {
     public injectMockSubmissionsIfEmpty() {
         if (this.db.submissions.length === 0) {
             this.addSubmission({
-                studentId: 's1',
-                studentName: '王小明',
+                userId: 'u1',
+                userName: '小李不敲代码',
                 projectId: 'geofence',
                 projectTitle: '项目一：空域管理与电子围栏',
                 promptText: '请帮我写一段判断坐标是否在多边形内的代码...',
                 reportContent: '通过此次试验我对射线判断点到多边形碰撞检测的核心机制有了很直观的理解，我使用了 ChatGPT 获取了算法骨架。'
             });
             // 模拟教师已批阅
-            this.reviewSubmission(this.db.submissions[0].id, 'approved', 92, '做得很棒，代码逻辑思路清晰！');
+            this.reviewSubmission(this.db.submissions[0].id, 'approved', 92, '做得很棒，算法封装得非常优雅。');
 
             this.addSubmission({
-                studentId: 's1',
-                studentName: '王小明',
+                userId: 'u1',
+                userName: '小李不敲代码',
                 projectId: 'economics',
                 projectTitle: '项目五：低空物流运营经济测算模型',
                 promptText: 'AI请帮我分析如果是强行内卷亏本运送，我怎么修改投资标的？',

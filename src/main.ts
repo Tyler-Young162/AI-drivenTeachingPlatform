@@ -4,7 +4,7 @@ import { initPayloadPlayground } from './projects/payload';
 import { initVertiportPlayground } from './projects/vertiport';
 import { initEconomicsPlayground } from './projects/economics';
 import { store } from './store';
-import { renderTeacherDashboard, renderStudentDashboard, attachDashboardEvents } from './dashboard';
+import { renderAdminDashboard, renderUserDashboard, attachDashboardEvents } from './dashboard';
 
 // Project Data Model
 interface Project {
@@ -89,12 +89,12 @@ function checkAuth() {
 
 // Login Events
 btnLoginStudent.addEventListener('click', () => {
-  store.login('student', '演示学员: 王小明');
+  store.login('user', '创作者访客：李雷');
   checkAuth();
 });
 
 btnLoginTeacher.addEventListener('click', () => {
-  store.login('teacher', '课程讲师: 张教授');
+  store.login('admin', '平台超管：张工');
   checkAuth();
 });
 
@@ -129,10 +129,10 @@ function navigate(route: string, projectId: string | null = null) {
   if (appContainer) {
     if (route === 'dashboard') {
       const user = store.getCurrentUser();
-      if (user?.role === 'teacher') {
-        appContainer.innerHTML = renderTeacherDashboard();
+      if (user?.role === 'admin') {
+        appContainer.innerHTML = renderAdminDashboard();
       } else {
-        appContainer.innerHTML = renderStudentDashboard();
+        appContainer.innerHTML = renderUserDashboard();
       }
       attachDashboardEvents();
     } else if (route === 'home') {
