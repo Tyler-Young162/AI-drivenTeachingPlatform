@@ -72,6 +72,7 @@ export function renderUserDashboard() {
                             <option value="payload">项目三：物理续航与能耗模型</option>
                             <option value="vertiport">项目四：城市级起降场选址演算</option>
                             <option value="economics">项目五：物流运营经济沙盘</option>
+                            <option value="algorithm">项目六：无人机算法对比系统</option>
                         </select>
                     </div>
                     <div style="margin-bottom:12px;">

@@ -14,6 +14,7 @@ interface Project {
   iconSvg: string;
   context: string;
   aiChallenge: string;
+  iframeUrl?: string;
 }
 
 const projects: Project[] = [
@@ -56,6 +57,15 @@ const projects: Project[] = [
     iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
     context: '技术上可行不代表商业上可持续。我们必须算得懂无人机送外卖的"经济账"，找到盈利的拐点。',
     aiChallenge: '给定条件：单架无人机成本5万元，折旧期3年，每天飞20单，单均收入5元，每次起降电费和运维成本1.5元。请向 AI 发问：计算出投资回报期（月）是多少？如果单均收入降至3元，需要每天飞多少单才能保证在2年内回本？'
+  },
+  {
+    id: 'algorithm',
+    title: '无人机算法对比系统',
+    description: '独立外部部署服务，基于启发式算法与贪心算法的动态避障性能对齐比较平台。',
+    iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+    context: '不同寻找路径的 AI 算法模型面对复杂三维城市环境时，时间和空间复杂度的消耗如何抉择？我们必须对其进行 Benchmark 和压力测试。',
+    aiChallenge: '（外部挂载页面：默认使用全局的 Default AI Prompt 进行下发约束）',
+    iframeUrl: 'https://uav-algorithm-comparison.vercel.app/'
   }
 ];
 
@@ -264,11 +274,14 @@ function renderProjectDetail(project: Project, customAiPrompt?: string) {
     </div>
 
     <div class="split-layout">
-      <!-- 独立演示程序沙盒区 -->
-      <div class="playground-area" id="playground-${project.id}">
-        <div style="display:flex; height:100%; align-items:center; justify-content:center; color: var(--text-muted);">
-          <span>[ 演示系统 ${project.id} 载入中... ]</span>
-        </div>
+      <!-- 独立演示程序与按需加载 iframe 沙盒区 -->
+      <div class="playground-area" id="playground-${project.id}" style="${project.iframeUrl ? 'padding: 0; overflow: hidden;' : ''}">
+        ${project.iframeUrl
+      ? `<iframe src="${project.iframeUrl}" style="width:100%; height:100%; border:none; border-radius:12px; display:block;"></iframe>`
+      : `<div style="display:flex; height:100%; align-items:center; justify-content:center; color: var(--text-muted);">
+               <span>[ 本地演示系统 ${project.id} 载入中... ]</span>
+             </div>`
+    }
       </div>
 
       <!-- 侧边栏：知识与挑战及评价墙 -->
